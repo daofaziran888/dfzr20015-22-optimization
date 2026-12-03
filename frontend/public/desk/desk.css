@@ -151,3 +151,254 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+
+/* ===== 分地块续办草稿（v2） ===== */
+.plot-panel h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.plot-row label {
+  font-size: 14px;
+  margin-bottom: 4px;
+  display: block;
+}
+.plot-row-inner {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.plot-row-inner select,
+.plot-row-inner input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.plot-row-inner button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.field-hint {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.plot-custom-row {
+  margin-top: 10px;
+}
+.plot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chip {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: #edf2ef;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.resume-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #f6f9f7;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.resume-banner p {
+  margin: 4px 0 0;
+}
+.resume-banner.is-info {
+  border-color: #b9d4cb;
+  background: #eef6f3;
+}
+.resume-banner.is-ok {
+  border-color: #9fc7b8;
+  background: #e8f4ef;
+}
+.resume-banner.is-warn {
+  border-color: #e0b98a;
+  background: #fdf3e7;
+  color: #6b4413;
+}
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mode-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.mode-tag-draft {
+  background: #e7f0ec;
+  color: var(--accent);
+}
+.mode-tag-ok {
+  background: #dcefe7;
+  color: #0f5132;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 1px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-draft {
+  background: #e7f0ec;
+  color: var(--accent);
+}
+.badge-ok {
+  background: #dcefe7;
+  color: #0f5132;
+}
+.badge-warn {
+  background: #f8e3c8;
+  color: #8a5310;
+}
+.badge-locating {
+  background: #e3ecf7;
+  color: #1f4e79;
+}
+.locate-row #location.is-pending {
+  color: #1f4e79;
+  font-weight: 700;
+}
+.review-card {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid #9fc7b8;
+  border-radius: 10px;
+  background: #f2f9f6;
+}
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.review-note {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.save-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.save-row button {
+  flex: 1 1 auto;
+}
+.save-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.draft-list {
+  display: grid;
+  gap: 10px;
+}
+.draft-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fbfdfc;
+}
+.draft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.draft-head strong {
+  font-size: 16px;
+}
+.badges {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.draft-excerpt {
+  margin: 6px 0 4px;
+  overflow-wrap: anywhere;
+}
+.draft-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.draft-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.draft-actions button {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+.empty-hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+.record-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.record-plot {
+  font-size: 11px;
+}
+.record-note {
+  margin: 4px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.record-meta {
+  color: var(--muted);
+}
+form:has(input:disabled, textarea:disabled) {
+  opacity: 0.96;
+}
+@media (max-width: 520px) {
+  .plot-row-inner {
+    flex-wrap: wrap;
+  }
+  .plot-row-inner select,
+  .plot-row-inner input {
+    flex-basis: 100%;
+  }
+  .plot-row-inner button {
+    flex: 1 1 auto;
+  }
+  .save-row button {
+    flex-basis: 100%;
+  }
+  .draft-actions button {
+    flex: 1 1 auto;
+  }
+}

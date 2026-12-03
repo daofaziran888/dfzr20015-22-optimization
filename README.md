@@ -73,4 +73,30 @@ npm run build
 
 ## 工作台使用
 
-移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+移动入口 `/desk/index.html`（静态页面，源码在 `frontend/public/desk/`，Vite 会原样发布；
+Service Worker 预缓存同目录资源，支持离线打开）。使用 HTTPS 或 localhost 首次在线打开。
+
+移动端按**巡检地块**分别保存续办草稿：
+
+- 草稿（笔记、点位名称、坐标、最后编辑时间）以地块编号为键存于 `localStorage`
+  （`field-notebook:drafts:v2`），每次输入同步落盘，并在 `pagehide` / `visibilitychange(hidden)`
+  时再次 flush；旧版单草稿键 `field-notebook-draft` 首次打开自动迁移。
+- 点「保存到本机」时先落 `committing` 保存意图（幂等 `commitId`），再把正式观察写入
+  IndexedDB（`field-notebook-v1` / `observations`，主键为草稿稳定 id，重复保存幂等）。
+- 刷新或重开时按地块对账（`inspection-core.js` 的 `reconcilePlot`）：正式库有记录 →
+  该地块本次巡检为**只可回查的正式记录**，不再出现在未交草稿列表；正式库无记录 →
+  恢复为该地块**唯一可续办草稿**，笔记与坐标原样继续填写。
+- 每次定位请求绑定 `{ plotId, draftId, requestId }` 令牌；迟到回调只按令牌写回对应地块
+  草稿，切换到另一地块填写时不会串坐标；已登记地块忽略迟到读数，可显式「释放定位回调」。
+- 支持定位、离线重开及 JSON 导出（含正式登记与全部草稿），数据按设备及站点保留。
+
+核心状态机与路由是零依赖 ESM `frontend/public/desk/inspection-core.js`，桌面页面
+`main.js` 只负责 DOM 绑定；同一份实现由 `frontend/src/__tests__/inspection-draft.test.js`
+（fake-indexeddb + 可控定位，覆盖 A/B 休眠-重开-迟到回调剧本）与
+`frontend/src/__tests__/desk-ui.test.js`（happy-dom 加载真实 desk 页面的端到端流程）覆盖。
+
+```bash
+cd frontend
+npm test          # 含原有领域规则测试与移动端草稿场景测试
+npm run build     # vue-tsc 类型检查 + Vite 构建（public/desk 一并拷贝到 dist/desk）
+```

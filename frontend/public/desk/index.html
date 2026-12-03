@@ -1,30 +1,52 @@
-<!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#166554"><title>田间巡检记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
-<output id="status" aria-live="polite"></output><section>
-  <h2>现场观察</h2>
-  <form id="form">
-    <label
-      >点位名称<input
-        id="site"
-        required
-        maxlength="80"
-        autocomplete="off"
-        placeholder="例如：南坡二号样点" /></label
-    ><label
-      >观察笔记<textarea id="note" required maxlength="3000"></textarea>
-    </label>
-    <div class="controls">
-      <button id="locate" class="secondary" type="button">记录当前位置</button
-      ><small id="location"></small>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#166554"><title>田间巡检记录助手 · 地块续办草稿</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css"></head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>按地块续办巡检草稿：笔记与坐标在每次输入时立即存本机；保存回执对账后，已登记的 A 只供回查，未完成的 A 仍是唯一可续办草稿，A 的定位回调不会串到 B。</p></header>
+<output id="status" aria-live="polite"></output>
+<section class="plot-panel" aria-labelledby="plot-title">
+  <h2 id="plot-title">巡检地块</h2>
+  <div class="plot-row">
+    <label for="plot-select">当前地块</label>
+    <div class="plot-row-inner">
+      <select id="plot-select" autocomplete="off" aria-describedby="plot-hint"></select>
+      <button id="plot-custom-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="plot-custom-row">其他编号</button>
     </div>
-    <p><button>保存到本机</button></p>
+    <p id="plot-hint" class="field-hint">可选择地块档案编号，或输入现场约定的 A / B 等编号；不同地块的草稿分别保存。</p>
+  </div>
+  <div id="plot-custom-row" class="plot-custom-row" hidden>
+    <label for="plot-custom">自定义地块编号</label>
+    <div class="plot-row-inner">
+      <input id="plot-custom" maxlength="40" autocomplete="off" placeholder="例如：A、B 或 PLOT-A01">
+      <button id="plot-custom-apply" class="secondary" type="button">切换地块</button>
+    </div>
+  </div>
+  <div id="plot-chips" class="plot-chips" role="group" aria-label="地块快捷选择"></div>
+  <div id="resume" class="resume-banner" aria-live="polite"></div>
+</section>
+<section>
+  <div class="section-title-row">
+    <h2>现场观察 <small id="form-mode" class="mode-tag"></small></h2>
+  </div>
+  <form id="form" novalidate>
+    <label>点位名称<input id="site" required maxlength="80" autocomplete="off" placeholder="例如：南坡二号样点"></label>
+    <label>观察笔记<textarea id="note" required maxlength="3000" placeholder="记录作物长势、病虫害、农事情况……重开后与此前填写的笔记一致"></textarea></label>
+    <div class="controls locate-row">
+      <button id="locate" class="secondary" type="button">记录当前位置</button>
+      <button id="cancel-locate" class="secondary" type="button" hidden>释放定位回调</button>
+      <small id="location">尚未定位</small>
+    </div>
+    <div id="review" class="review-card" hidden></div>
+    <p class="save-row">
+      <button id="save" type="submit">保存到本机</button>
+      <button id="new-inspection" class="secondary" type="button" hidden>为该地块新建巡检</button>
+    </p>
+    <p class="save-hint" id="save-hint">输入即存草稿（localStorage）；点保存后写入正式登记（IndexedDB）并给出回执。回执前休眠或断页，重开时会自动对账。</p>
   </form>
 </section>
 <section>
+  <h2>各地块续办草稿</h2>
+  <div id="draft-list" class="draft-list"></div>
+</section>
+<section>
   <div class="controls">
-    <h2>本机日志</h2>
+    <h2>本机正式登记 / 日志</h2>
     <button id="export" class="secondary">导出日志</button>
   </div>
   <div id="items"></div>
